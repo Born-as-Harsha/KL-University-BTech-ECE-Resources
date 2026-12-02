@@ -1,0 +1,130 @@
+**ADO.NET
+
+	-ADO.NET (ActiveX Data Objects .NET) is a set of classes in the .NET Framework.
+	-Provides access to data sources like SQL Server, Oracle, MySQL, and XML files.
+	-It is part of the System.Data namespace. 
+	-Used to build applications that interact with relational databases.
+
+**Why ADO.NET?
+
+	*Provides a bridge between the front-end (application) and back-end 		    	(database).
+	*Works in both connected and disconnected modes.
+	*Independent of the type of database used (SQL Server, Oracle, MySQL, Access, 		etc.) through the use of data providers.
+	*Supports XML, making it suitable for web applications and services.
+
+---Know your self
+	The key features of ADO.NET
+	what is XML?
+
+**ADO.NET Architecture:
+
+ADO.NET has two main models of operation
+	-Connected Architecture
+	-Disconnected Architecture
+
+Connected Architecture:
+	+The application stays connected to the database while performing operations.
+	+Uses Connection, Command, and DataReader objects.
+	+Fast, read-only, forward-only access — ideal for simply reading data.
+	+Connection must remain open for the entire duration of data access.
+
+Disconnected Architecture:
+	+The application retrieves data, then disconnects from the database.
+	+Uses DataAdapter and DataSet/DataTable objects.
+	+Data is cached in memory and can be manipulated offline, then synced back 	   using the DataAdapter.
+	+Better for scalability since the connection is not held open.
+
+*Terminalogy/classes you must remember:
+
+-SqlConnection	Establishes a connection to the database
+-SqlCommand	Executes SQL statements or stored procedures
+-SqlDataReader	Provides fast, forward-only, read-only access to query results 				(connected mode)
+-SqlDataAdapter	Bridges between DataSet/DataTable and the database (disconnected 		mode)
+
+
+Other important supporting types:
+
+-SqlParameter	Represents a parameter for parameterized queries/stored procedures
+
+-SqlTransaction	Manages database transactions (Commit/Rollback)
+
+-SqlCommandBuilder	Automatically generates INSERT/UPDATE/DELETE commands 			for a DataAdapter.
+
+-DataSet		An in-memory, disconnected cache of data — can hold multiple 				DataTables and relationships between them.
+
+-DataTable	Represents a single in-memory table of data.
+
+-DataRow	Represents a single row within a DataTable.
+
+-DataColumn	Represents a column's schema within a DataTable.
+
+-DataView	A customizable view (sort/filter) of a DataTable, used for data binding
+
+-DataRelation	Represents a parent-child relationship between two DataTables in a 		DataSet.
+
+
+*About The Core Objects:
+
+SqlConnection:
+	-Opens/closes a connection to the SQL Server database.
+	-Requires a connection string.
+
+SqlCommand:
+	-Represents an SQL statement or stored procedure to execute against the 		database.
+    Common execute methods: 
+	ExecuteReader() — returns a SqlDataReader (for SELECT queries).
+	ExecuteNonQuery() — returns an int (rows affected) for INSERT/UPDATE/DELETE.
+	ExecuteScalar() — returns a single value (e.g., COUNT(*)).
+
+SqlDataReader:
+	Forward-only, read-only stream of rows returned from a query.
+	Very fast and lightweight, but the connection must stay open while reading.
+	Accessed via Read() in a loop.
+
+SqlDataAdapter:
+	Acts as a mediator between the database and a DataSet/DataTable.
+	Fill() — populates a DataSet/DataTable from the database.
+	Update() — sends changes made in the DataSet/DataTable back to the 	database.
+-----------------------------------------------------------------------------------------------------------
+
+Connection String:
+	A connection string contains the information required to connect to a database: 	server name, database name, and authentication details.
+
+	Syntax:
+	"Server=<server_name>;Database=<database_name>;<Authentication_Info>;"
+
+Common Connection String Examples:
+	SQL Server Express — Windows Authentication (most common for local 			    development).
+	
+	"Server=.\\SQLEXPRESS;Database=MyDatabase;Trusted_Connection=True;"	
+
+
+	SQL Server — SQL Authentication
+"Server=.\\SQLEXPRESS;Database=MyDatabase;User Id=sa;Password=YourPassword;"
+
+
+*Best Practice: Never hard-code connection strings with plain-text passwords in production code. 
+Store them in App.config/Web.config (<connectionStrings> section) or environment variables/secret managers.
+
+public static string connectionString = "Server=DESKTOP-ND68OUN\\SQLEXPRESS;Database=Student;Trusted_Connection=True;TrustServerCertificate=True;";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

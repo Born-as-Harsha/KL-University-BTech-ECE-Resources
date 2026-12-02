@@ -1,0 +1,303 @@
+.NET Evaluation
+-The .NET framework is developed by Microsoft.
+-the first version is 1.0 (2002).
+-the main objective of this version is to compile and excute the programs written in different languages.
+-To develop form based applications, mobile and web applications
+-the framework supports more than 30 languages, outof them more than 10 are developed by Microsoft.
+- The latest version is 9.0
+
+The some of popular languages in .NET
+-C#.NET,
+-VB.NET,
+-F#.NET,
+-C++.NET
+
+the main components of .NET Framework
+
+*Common language runtime (CLR)
+*Framework class library (FCL)
+*Common language infrastructure(CLI)
+*Garbage Collector (GC)
+*Just in time Compiler (JIT)
+*Common language specification (CLS)
+*Common type specification (CTS)
+*Base class library(BCL)
+*XML web services
+
+
+CLR:
+---The execution engine of the .NET Framework.
+---Responsible for running applications written in .NET languages.
+---Provides services like:
+	Memory management
+	Exception handling
+	Security
+	Thread management
+	Converts Intermediate Language (IL) into machine code via JIT.
+
+FCL:
+---A collection of reusable classes, interfaces, and APIs.
+---Helps developers avoid writing code from scratch.
+---Includes libraries for:
+	File handling (System.IO)
+	Collections (System.Collections)
+	Networking (System.Net)
+	UI (Windows Forms, WPF)
+	Used across all .NET languages.
+
+CLI:
+---A standard defined by ECMA/ISO for .NET execution environment.
+---Specifies how .NET languages and runtime should work together.
+---Includes:
+	CLR (runtime)
+	CTS (type system)
+	CLS (language rules)
+	Ensures cross-language interoperability.
+
+GC:
+---Automatically manages memory allocation and deallocation.
+---Frees unused objects from memory.
+---Prevents:
+	Memory leaks
+	Manual memory handling errors
+	Works in the background to improve performance.
+
+JIT:
+---Converts Intermediate Language (IL) code into native machine code at runtime.
+---Types:
+	Pre-JIT (compiles entire code at once)
+	Normal JIT (compiles methods when called)
+	Econo JIT (compiles and removes unused methods)
+	Improves execution efficiency.
+
+CLS:
+---A set of rules and guidelines for .NET languages.
+---Ensures that code written in one language can be used in another.
+---Example:
+	A class written in C# can be used in VB.NET.
+	Promotes language interoperability.
+
+CTS:
+---Defines data types and their behavior across all .NET languages.
+---Ensures consistency in data handling.
+---Two main categories:
+	Value types (int, float, struct)
+	Reference types (class, object, string)	
+	Enables seamless communication between languages.
+
+BCL:
+--The base class library has a rich collection of libraries features and functions that help to implement many programming languages
+in the .NET Framework, such as C #, F #, Visual C ++, and more.
+
+
+
+Do it your self...
+Write the evaluation of .NET framework?
+Explain the .NET eco system.
+What are the main components of .NET framework? Describe each one.
+Explain the CLR architecture with work flow.
+
+
+why C# language?
+	one of the most popular languages in the world.
+	easy and simple
+	Huge eco system and community support
+	Is a OOP language.
+
+
+C# Variables:
+
+--int    - Stores integers, without decimals.
+--double - Stores floating point numbers, with decimals.
+--char   - Stores a single charector, like 'a', 'c'.
+--string - Stores the text value, like "india".
+--bool   - Stores the two state values, true or false.
+
+We design 3 types of applications using .NET framework
+--Console Applications
+--DeskTop/ Mobile Applications
+--Web Applications
+
+We use the IDE -Visual Studio 2025/2026 Community edition
+which is a free to use.
+
+basic structure of your first c# program
+
+using System; //imports basic tools from .NET library
+
+namespace HelloWorld //unique container that groups your code logically.
+{
+    class Program   //class
+    {
+        static void Main(string[] args)  //starting point of your program
+        {
+            Console.WriteLine("Hello World!");
+        }
+    }
+}
+
+
+
+
+Control Statements:
+	The statements that controls the execution of a code part
+	
+Conditional Statements:
+	The statements that decides the execution of a code part, depending on the condition.
+	if,
+	if-else
+	switch statements
+
+Syntax:
+	if (program=="B.Tech")
+	{
+    		Console.writeline("Student in UG");// Code to execute
+	}
+	console.writeline("Student in PG");
+-------------------------------------------------------------
+	if (condition)
+	{
+    		// Code if true
+	}
+	else
+	{
+    		// Code if false
+	}
+-------------------------------------------------------------
+	if (condition1)
+	{
+    		// Code for condition1
+	}
+	else if (condition2)
+	{
+ 	  	// Code for condition2
+	}
+	else
+	{
+    		// Default code
+	}
+--------------------------------------------------------------
+
+	switch (expression)
+	{
+    	case value1:
+        		// Code block
+        		break;
+    	case value2:
+        		// Code block
+       		 break;
+    	default:
+        		// Default block
+       		 break;
+	}
+------------------------------------------------------------------
+
+Looping statements:
+	The statements that executes a code part repeatedly, depending on the condition.
+	-for loop
+	-while
+	-do-while
+
+
+for (initializer; condition; iterator)
+{
+    // Code to repeat
+}
+
+while (condition)
+{
+    // Code to repeat
+}
+
+do
+{
+    // Code to repeat
+} while (condition);
+
+foreach (var item in collection)
+{
+    // Code using item
+}
+
+
+Jump Statements:
+---------------------------
+Jump statements unconditionally transfer program control to a different line of code.
+
+
+break: 
+Terminates the nearest enclosing loop or switch statement immediately.
+
+for (int i = 1; i <= 5; i++)
+{
+    if (i == 3) 
+    {
+        break; // Exits the loop entirely when i is 3
+    }
+    Console.WriteLine(i); 
+}
+-----------------------------------------------
+
+continue: 
+Skips the remaining code in the current loop iteration and moves to the next pass.
+
+for (int i = 1; i <= 5; i++)
+{
+    if (i == 3) 
+    {
+        continue; // Skips printing 3 and moves to i = 4
+    }
+    Console.WriteLine(i);
+}
+------------------------------------------------
+return: 
+Terminating function execution and passes control back to the caller.
+
+void Add(int a, int b)
+{
+    return a + b; // Exits the method and returns the sum
+    Console.WriteLine("Unreachable code"); // This will never execute
+}
+Add(10,20);
+console.writeline(product);
+
+
+-------------------------------------------------
+
+goto:
+transfers control to a labeled statement within the same function member. 
+int x = 0;
+
+StartLoop: // This is a label
+if (x < 3)
+{
+    x++;
+    goto StartLoop; // Jumps back to the label
+}
+
+--------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+

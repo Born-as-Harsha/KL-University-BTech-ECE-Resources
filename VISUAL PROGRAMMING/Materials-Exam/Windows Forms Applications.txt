@@ -1,0 +1,39 @@
+Windows Forms Application Development
+----------------------------------------------------------------
+
+Windows Forms (WinForms) is a UI framework for building desktop applications on Windows using C# (or VB.NET) and the .NET platform.
+
+-A web page is what a user sees in a browser (built with HTML/CSS/JS and served by something like ASP.NET)
+-A Windows Form is what a user sees in a native desktop window — buttons, textboxes, menus — running directly on their machine, no browser required.
+
+-Create a new project → search "Windows Forms App" → choose the C# template.
+
+	-Form1.cs — the code-behind for your form.
+	-Form1.Designer.cs — auto-generated layout code (don't hand-edit much here).
+	-Program.cs — the entry point that launches the formForm1.cs — the code-behind for your form.
+
+Event-Driven Programming:
+
+-A console program that runs top-to-bottom.
+-A WinForms app mostly waits for the user to do something.
+
+Common Controls:
+
+Controls are the building blocks you drag from the Toolbox onto the form.
+
+Control			Purpose					Key property/event
+----------------------------------------------------------------------------------------------------------------------------------------------
+Label			Display static text				.Text
+TextBox			Single-line text input				.Text, TextChanged event
+Button			Trigger an action				Click event
+CheckBox		On/off option				.Checked, CheckedChanged
+RadioButton		Choose one of several options		.Checked
+ComboBox		Dropdown list				.SelectedItem, SelectedIndexChanged
+ListBox			Scrollable list				.Items, .SelectedItem
+DataGridView		Table/grid of data				.DataSource, .Rows
+PictureBox		Display an image				.Image
+MenuStrip			Top menu bar
+
+
+
+	
